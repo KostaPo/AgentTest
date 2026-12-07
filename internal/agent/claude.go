@@ -3,17 +3,21 @@ package agent
 const maxThinkingTokens = "32000"
 
 type Claude struct {
-	Model string
+	modelID string
 }
 
 func NewClaude(model string) *Claude {
 	return &Claude{
-		Model: model,
+		modelID: model,
 	}
 }
 
 func (c *Claude) Name() string {
 	return "claude"
+}
+
+func (c *Claude) Model() string {
+	return c.modelID
 }
 
 func (c *Claude) Service() string {

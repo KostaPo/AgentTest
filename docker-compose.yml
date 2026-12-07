@@ -26,6 +26,22 @@ services:
       CLAUDE_CODE_DISABLE_UNKNOWN_MODEL_WINDOW_ENFORCEMENT: "1"
       CLAUDE_CODE_DISABLE_TERMINAL_TITLE: "1"
 
+  pi-local:
+    build:
+      context: ./.pi-agent-local
+    stdin_open: true
+    tty: true
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    environment:
+      PI_CODING_AGENT_DIR: /agent
+      STRATA_API_KEY: ${STRATA_API_KEY}
+
+    volumes:
+      - ./.pi-agent-local/models.json:/agent/models.json:ro
+
   pi:
     build:
       context: ./.pi-agent

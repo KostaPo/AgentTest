@@ -1,8 +1,42 @@
 package agent
 
+// localProviderID/localModelID должны совпадать с provider id и model id
+// в .pi-agent-local/models.json
+type PiLocal struct {
+	Pi
+}
+
+const (
+	localProviderID = "Qwen4-35B-A3B"
+	localModelID    = "qwen4-35b-a3b-ud-q4_k_xl"
+)
+
+func NewPiLocal(
+	reasoning string,
+) *PiLocal {
+	pi := NewPi(
+		localModelID,
+		reasoning,
+	)
+
+	pi.Provider = localProviderID
+
+	return &PiLocal{
+		Pi: *pi,
+	}
+}
+
+func (p *PiLocal) Name() string {
+	return "pi-local"
+}
+
+func (p *PiLocal) Service() string {
+	return "pi-local"
+}
+
 type Pi struct {
 	Provider string
-	Model    string
+	modelID  string
 	Thinking string
 }
 
@@ -18,9 +52,13 @@ func NewPi(
 
 	return &Pi{
 		Provider: "openrouter",
-		Model:    model,
+		modelID:  model,
 		Thinking: thinking,
 	}
+}
+
+func (p *Pi) Model() string {
+	return p.modelID
 }
 
 func (p *Pi) Name() string {
@@ -35,7 +73,7 @@ func (p *Pi) Args(task string) []string {
 	return []string{
 		"--mode", "json",
 		"--provider", p.Provider,
-		"--model", p.Model,
+		"--model", p.modelID,
 		"--thinking", p.Thinking,
 		"-p", task,
 	}

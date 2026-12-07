@@ -16,7 +16,7 @@ func main() {
 	agentName := flag.String(
 		"agent",
 		"",
-		"agent to run: pi or claude",
+		"agent to run: pi, pi-local or claude",
 	)
 
 	flag.Parse()
@@ -73,8 +73,9 @@ func main() {
 	cfg.Print()
 
 	fmt.Printf(
-		"\nAgent: %s\n",
+		"\nAgent: %s (model: %s)\n",
 		a.Name(),
+		a.Model(),
 	)
 
 	fmt.Printf(
@@ -108,7 +109,7 @@ func main() {
 				Prompt:    task.Prompt,
 				Expected:  task.Expected,
 				Agent:     a,
-				Model:     cfg.Benchmark.Model,
+				Model:     a.Model(),
 				Reasoning: cfg.Benchmark.Reasoning,
 			})
 

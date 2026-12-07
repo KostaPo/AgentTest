@@ -1,0 +1,25 @@
+{
+  "providers": {
+    "Qwen4-35B-A3B": {
+      "baseUrl": "http://host.docker.internal:1234/v1",
+      "api": "openai-completions",
+      "apiKey": "$STRATA_API_KEY",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-ud-q4_k_xl",
+          "name": "strata",
+          "reasoning": false,
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 32000,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

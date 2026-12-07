@@ -4,6 +4,9 @@ type Agent interface {
 	Name() string
 	Service() string
 
+	// Model возвращает модель, которую агент реально использует.
+	Model() string
+
 	Args(task string) []string
 	Env(reasoning string) []string
 

@@ -14,6 +14,11 @@ func Build(
 			reasoning,
 		), nil
 
+	case "pi-local":
+		return NewPiLocal(
+			reasoning,
+		), nil
+
 	case "claude":
 		return NewClaude(
 			model,

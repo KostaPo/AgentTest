@@ -155,11 +155,6 @@ func (c Config) Print() {
 	)
 
 	fmt.Printf(
-		"Model:         %s\n",
-		c.Benchmark.Model,
-	)
-
-	fmt.Printf(
 		"Results dir:   %s\n",
 		c.Benchmark.ResultsDir,
 	)
